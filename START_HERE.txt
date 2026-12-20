@@ -1,0 +1,62 @@
+MOTILAL JANGID | SQL PRACTICE RESOURCE
+=====================================
+
+This is an incremental update based on Motilal_Jangid_Portfolio_Advanced_V4,
+not a replacement for the complete website.
+
+NEW PAGE:
+https://motilaljangid.github.io/resources/sql-practice-questions/
+(The URL will work after the update has been published.)
+
+1. PREVIEW ON YOUR PC
+   - Back up your current V4 folder first.
+   - Extract this ZIP.
+   - Open UPLOAD_TO_GITHUB and copy its five folders plus sitemap.xml into
+     your existing V4 folder. Merge folders when Windows asks.
+   - Four existing files are replaced: resources/index.html,
+     learn/sql/index.html, search/index.html, sitemap.xml.
+   - If you edited those four files after V4, merge the changes instead
+     of blindly overwriting. All other existing files must remain.
+     Do NOT delete the Google verification HTML, robots.txt, images or favicon.
+   - Open Command Prompt and enter:
+     cd /d "C:\Users\DELL\OneDrive\Desktop\website\Motilal_Jangid_Portfolio_Advanced_V4"
+     python -m http.server 8000
+   - Open http://localhost:8000/resources/sql-practice-questions/
+     in Chrome. If your local folder or port is different, adjust accordingly.
+   - Test mobile view, filters, copy query and the four downloads.
+
+2. PUBLISH TO GITHUB
+   - Open https://github.com/Motilaljangid/motilaljangid.github.io
+   - On the main branch, choose Add file > Upload files.
+   - In Windows File Explorer open the extracted UPLOAD_TO_GITHUB folder.
+   - Select its CONTENTS (assets, downloads, learn, resources, search,
+     sitemap.xml). Drag them onto the GitHub upload area.
+     Do not upload the ZIP or the UPLOAD_TO_GITHUB wrapper itself.
+     Use File Explorer drag-and-drop so folder paths are retained.
+   - Confirm 11 files are shown in the upload list, including nested paths.
+     Never flatten the folders into the repository root.
+   - Commit message: Add 100 SQL practice questions and free SQLite resources
+   - Wait for the GitHub Pages deployment to complete.
+   - Verify the new live page and each download.
+
+3. GOOGLE SEARCH CONSOLE
+   - Once the page and sitemap are live, inspect the new page URL.
+   - Run the live URL test. If available, request indexing once.
+   - Submit sitemap.xml if it isn't already listed. If already submitted,
+     keep its URL and let Google re-read it.
+   - The updated sitemap has 44 URLs.
+   - Check indexing and search impressions after 7-14 days, and continue
+     monitoring. No indexing time or Google search ranking is guaranteed.
+   - Share the new resource with a useful LinkedIn post after publishing.
+
+4. WHAT'S INCLUDED
+   - 100 SQL questions, 35 beginner + 35 intermediate + 30 advanced.
+   - SQLite sample database, 7 tables and 1,531 synthetic records.
+   - Setup script and 100 solutions script. Queries tested in SQLite 3.55.0
+     against the included database and a database rebuilt from the setup SQL.
+   - 29-page PDF with solutions and explanations.
+   - Browser-side search, difficulty filter, completion tracking and copy.
+   - The page displays verified sample results. It does not execute SQL.
+     Use a SQLite client for actual practice. No real business data is used.
+   - Local HTTP links, script logic (simulated DOM) and PDF layout validated.
+     Check the full browser visual appearance on your device before publishing.

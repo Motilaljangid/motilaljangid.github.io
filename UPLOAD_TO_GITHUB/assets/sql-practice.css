@@ -1,0 +1,87 @@
+/* Scoped to the new SQL workbook; existing V4 styles remain untouched. */
+body.sql-workbook{background:#f4f7fc;color:#13213b;--lab-ink:#13213b;--lab-muted:#52647e;--lab-line:#dbe4f0;--lab-blue:#315ac4;--lab-dark:#0a1127}
+.sql-workbook [hidden]{display:none!important}
+.sql-workbook .sql-hero{background:radial-gradient(ellipse at 83% 12%,#20316b 0%,transparent 60%),linear-gradient(118deg,#080f22,#111d3f);color:#eef4ff;padding:30px 0 42px;border-bottom:1px solid #2d3b64}
+.sql-workbook .sql-crumb{font-size:13px;color:#a9bad8;margin-bottom:25px}
+.sql-workbook .sql-crumb a{color:#c4d9ff;text-decoration:none}
+.sql-workbook .sql-hero-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:38px;align-items:center}
+.sql-workbook h1{font-size:clamp(32px,4.1vw,55px);font-weight:850;line-height:1.1;letter-spacing:-.045em;margin:0 0 17px;color:#fff}
+.sql-workbook .sql-hero p{color:#cfdbf1;font-size:17px;line-height:1.65;margin:0 0 19px;max-width:680px}
+.sql-workbook .author{display:flex;align-items:center;gap:11px;margin:20px 0}
+.sql-workbook .author img{border-radius:50%;object-fit:cover;object-position:50% 20%;background:#1d3262;border:1px solid #6079bd}
+.sql-workbook .author a{font-weight:750;color:#f2f5ff;text-decoration:none}.sql-workbook .author small{display:block;color:#b7c7e4;font-size:12px}
+.sql-workbook .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.sql-workbook .sql-btn{border:1px solid #c6d2e7;display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 16px;border-radius:9px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.sql-workbook .primary{background:#6679ea;border-color:#8291fe;color:#080f22}
+.sql-workbook .outline{background:#17264b;color:#f5f8ff;border-color:#657ba8}
+.sql-workbook .subtle{background:#fff;color:#274ca7}
+.sql-workbook .hero-lab{border:1px solid #43547d;padding:22px;border-radius:17px;background:#101d38c9;box-shadow:0 20px 50px #0307164d}
+.sql-workbook .lab-title{font-family:ui-monospace,Consolas,monospace;font-size:14px;color:#a3c6ff;padding-bottom:12px;border-bottom:1px solid #32456b}
+.sql-workbook .hero-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.sql-workbook .hero-stats div{border-radius:10px;background:#172747;padding:14px;display:flex;flex-direction:column}
+.sql-workbook .hero-stats strong{font-size:34px;line-height:1.15;color:#b9d2ff;font-weight:800;letter-spacing:-1px}.sql-workbook .hero-stats span{font-size:13px;color:#c4d3ec}
+.sql-workbook .hero-lab p{font-size:12px;margin:0}
+.sql-workbook .sql-main{padding-top:14px;padding-bottom:50px}
+.sql-workbook .sql-section{padding:28px 0;scroll-margin-top:90px}
+.sql-workbook .section-heading{margin-bottom:18px}
+.sql-workbook .section-heading h2,.sql-workbook .next-links h2{font-size:clamp(23px,3vw,34px);color:var(--lab-ink);line-height:1.15;letter-spacing:-.025em;margin:0 0 7px}
+.sql-workbook .section-heading p{margin:0;color:var(--lab-muted);font-size:15px}
+.sql-workbook .download-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sql-workbook .download-card{display:flex;flex-direction:column;min-width:0;gap:8px;background:#fff;padding:17px;border:1px solid var(--lab-line);border-radius:13px;text-decoration:none;color:var(--lab-ink);box-shadow:0 5px 14px #11274707}
+.sql-workbook .download-card:hover{border-color:#6a8adc;box-shadow:0 7px 20px #1d41951a}
+.sql-workbook .download-card span{font-size:11px;color:#335abc;letter-spacing:.065em;font-weight:800}
+.sql-workbook .download-card strong{line-height:1.35;font-size:17px}
+.sql-workbook .download-card p{font-size:13px;color:var(--lab-muted);margin:0;line-height:1.55}
+.sql-workbook .download-card b{font-size:13px;color:#2d52b4;margin-top:auto;padding-top:7px}
+.sql-workbook .howto,.sql-workbook .definition{border:1px solid #d6e2f3;border-radius:12px;background:#eaf1fd;padding:18px 20px;margin:17px 0 0}
+.sql-workbook .howto h3{font-size:18px;margin:0 0 8px}
+.sql-workbook .howto ol{margin:8px 0;padding-left:22px}
+.sql-workbook .howto p,.sql-workbook .definition p{font-size:13px;margin:8px 0 0;color:#374c69}
+.sql-workbook .schema-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sql-workbook .schema-entry{background:#fff;border:1px solid var(--lab-line);border-radius:10px;padding:13px;min-width:0}
+.sql-workbook .schema-entry strong{font:700 15px ui-monospace,Consolas,monospace;display:block;color:#244ca6}
+.sql-workbook .schema-entry span{font-size:13px;display:block;color:var(--lab-muted);margin:5px 0}
+.sql-workbook .schema-entry code{font:12px/1.65 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:#24344f}
+.sql-workbook .sql-controls{background:#fff;border:1px solid var(--lab-line);border-radius:14px;padding:18px;box-shadow:0 5px 18px #1127470c}
+.sql-workbook .progress-row{display:flex;gap:24px;align-items:center;justify-content:space-between;margin-bottom:17px}
+.sql-workbook .progress-row strong{font-size:18px}.sql-workbook .progress-row small{display:block;color:var(--lab-muted);font-size:12px}
+.sql-workbook progress{width:min(48%,500px);height:13px;accent-color:#315ac4;border:0}
+.sql-workbook progress::-webkit-progress-bar{background:#e1e9f6;border-radius:8px}.sql-workbook progress::-webkit-progress-value{background:#315ac4;border-radius:8px}
+.sql-workbook .filter-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:12px}
+.sql-workbook .filter-grid label{font-size:12px;font-weight:700;color:#435672;min-width:0}
+.sql-workbook .filter-grid input,.sql-workbook .filter-grid select{box-sizing:border-box;width:100%;border:1px solid #cad7e9;border-radius:8px;background:#f8faff;color:#1f3152;font-size:14px;font-family:inherit;padding:11px;min-height:43px;margin-top:5px}
+.sql-workbook .filter-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.sql-workbook .filter-footer span{font-size:13px;color:var(--lab-muted)}.sql-workbook .text-btn{background:none;border:0;color:#315ac4;cursor:pointer;padding:6px;font-size:12px;font-family:inherit;font-weight:700}
+.sql-workbook .jump{display:flex;gap:10px;flex-wrap:wrap;margin:19px 0}
+.sql-workbook .jump a{border:1px solid #b8c8e2;padding:7px 12px;background:#fff;border-radius:8px;font-weight:700;font-size:13px;color:#315ac4;text-decoration:none}
+.sql-workbook .question-group{scroll-margin-top:95px;margin:30px 0}
+.sql-workbook .sql-question{background:#fff;border:1px solid var(--lab-line);border-radius:12px;padding:16px 20px;margin-bottom:12px;min-width:0;scroll-margin-top:85px}
+.sql-workbook .q-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;color:#65738b;font-size:12px;font-weight:650}
+.sql-workbook .q-anchor{font-weight:800;color:#2d52b4;text-decoration:none}
+.sql-workbook .q-level{padding:3px 8px;border-radius:5px;font-weight:800;font-size:11px}
+.sql-workbook .beginner{color:#09664c;background:#ddf7ec}.sql-workbook .intermediate{color:#274aab;background:#e5edff}.sql-workbook .advanced{color:#774421;background:#fff0d6}
+.sql-workbook .sql-question h3{font-size:18px;line-height:1.45;color:#13213b;margin:10px 0 8px;font-weight:720;overflow-wrap:anywhere}
+.sql-workbook .q-actions{margin:0 0 10px}
+.sql-workbook .done{font-size:13px;color:#425771;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.sql-workbook .done input{width:17px;height:17px;accent-color:#315ac4;margin:0}
+.sql-workbook .sql-question.is-done{border-left:4px solid #1c9275;padding-left:17px}
+.sql-workbook .solution summary,.sql-workbook .faq summary{font-size:14px;font-weight:750;color:#315ac4;cursor:pointer;padding:10px 0;border-top:1px solid #e2e8f1}
+.sql-workbook .solution-body{margin:0;padding:0 0 4px;color:#24344f}
+.sql-workbook .solution-body p{margin:8px 0;font-size:14px}
+.sql-workbook .code-head{display:flex;align-items:center;justify-content:space-between;background:#111f3d;padding:9px 13px;color:#cfdbf7;border-radius:9px 9px 0 0;gap:10px;font-size:12px}
+.sql-workbook .copy{color:#e5edff;background:#24385d;border:1px solid #48618f;border-radius:6px;padding:6px 10px;cursor:pointer;font:inherit}
+.sql-workbook .solution-body pre{margin:0 0 12px;padding:15px;color:#e9efff;background:#0b152d;border-radius:0 0 9px 9px;max-width:100%;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 ui-monospace,Consolas,monospace}
+.sql-workbook .solution-body pre code{color:inherit;background:none;padding:0}
+.sql-workbook .result-label{font-weight:750;color:#253e65}
+.sql-workbook .sql-table{max-width:100%;overflow:auto;border:1px solid #d9e3f1;border-radius:8px}
+.sql-workbook .sql-table table{border-collapse:collapse;font-size:13px;min-width:100%;white-space:nowrap}
+.sql-workbook .sql-table th,.sql-workbook .sql-table td{padding:9px 12px;text-align:left;border-bottom:1px solid #e6edf6}
+.sql-workbook .sql-table th{background:#edf3fd;color:#31466a;font-weight:750}
+.sql-workbook .sql-table tbody tr:nth-child(even){background:#f8faff}
+.sql-workbook .null{color:#637592;font-style:italic}
+.sql-workbook .faq{background:#fff;border:1px solid var(--lab-line);border-radius:12px;padding:8px 18px}
+.sql-workbook .faq details:first-child summary{border-top:0}.sql-workbook .faq p{font-size:14px;color:#425771;padding:0 0 12px;margin:0}
+.sql-workbook .next-links a{color:#315ac4;font-weight:700}
+@media(max-width:950px){.sql-workbook .download-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sql-workbook .schema-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sql-workbook .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sql-workbook .sql-hero-grid{gap:24px}}
+@media(max-width:650px){.sql-workbook .sql-hero-grid,.sql-workbook .download-grid,.sql-workbook .schema-grid{grid-template-columns:1fr}.sql-workbook .sql-hero{padding:20px 0 28px}.sql-workbook .sql-hero p{font-size:15px}.sql-workbook .lr-wrap{padding-left:15px;padding-right:15px}.sql-workbook .hero-lab{padding:15px}.sql-workbook .hero-stats div{padding:10px}.sql-workbook .hero-stats strong{font-size:27px}.sql-workbook .sql-controls{padding:13px}.sql-workbook .filter-grid{grid-template-columns:1fr}.sql-workbook .sql-question{padding:13px}.sql-workbook .sql-question.is-done{padding-left:10px}.sql-workbook .sql-question h3{font-size:16px}.sql-workbook .progress-row{gap:10px}.sql-workbook .progress-row strong{font-size:16px}.sql-workbook .sql-section{padding:20px 0}}
+@media print{.sql-workbook .lr-nav,.sql-workbook .hero-actions,.sql-workbook .sql-controls,.sql-workbook .jump,.sql-workbook .q-actions,.sql-workbook .copy{display:none!important}.sql-workbook .sql-question{break-inside:avoid}}
