@@ -1,0 +1,16 @@
+QLIK SENSE | Analytics practice
+Create a data connection named Data (or adjust the lib:// path). Upload sales.csv and products.csv.
+Sales:
+LOAD order_id, Date(Date#(order_date,'YYYY-MM-DD')) AS OrderDate,
+     region, product_id, quantity, unit_price, revenue
+FROM [lib://Data/sales.csv] (txt, utf8, embedded labels, delimiter is ',', msq);
+Products:
+LOAD product_id, product_name, category, catalog_price
+FROM [lib://Data/products.csv] (txt, utf8, embedded labels, delimiter is ',', msq);
+
+Measures:
+Sum(revenue)
+Count(DISTINCT order_id)
+Sum({$<region={'West'}>} revenue)
+Sum({1} revenue)
+Check the data model, then compare the totals with SQLite. Adjust connection to your environment.

@@ -1,0 +1,15 @@
+MOTILAL JANGID | DAX practice
+Import sales.csv, products.csv and trips.csv. Name tables Sales, Products, Trips.
+Set numeric types; link Products[product_id] (one) to Sales[product_id] (many).
+Create one measure at a time:
+Revenue = SUM(Sales[revenue])
+Orders = DISTINCTCOUNT(Sales[order_id])
+Avg Order Value = DIVIDE([Revenue], [Orders])
+Trip Revenue = SUM(Trips[revenue])
+Trips Count = DISTINCTCOUNT(Trips[trip_id])
+Capacity = SUM(Trips[capacity])
+Booked = SUM(Trips[booked_seats])
+Occupancy % = DIVIDE([Booked], [Capacity])
+Idle Hours = DIVIDE(SUM(Trips[idle_minutes]), 60)
+Format occupancy as percent. Build cards and a route-wise bar chart.
+Compare with SQL results. This is a DAX build guide, not a native PBIX.

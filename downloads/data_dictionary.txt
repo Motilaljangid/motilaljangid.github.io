@@ -1,0 +1,19 @@
+MOTILAL JANGID | Analytics practice datasets
+All records are synthetic, created solely for learning. Amounts are illustrative INR values. Each first column identifies a record in its table.
+
+products.csv | 8 rows | Columns: product_id, product_name, category, catalog_price
+sales.csv | 240 rows | Columns: order_id, order_date, region, product_id, quantity, unit_price, revenue
+trips.csv | 180 rows | Columns: trip_id, trip_date, route, capacity, booked_seats, fare, revenue, idle_minutes
+support.csv | 120 rows | Columns: ticket_id, opened_date, category, priority, status, resolution_minutes
+inventory.csv | 60 rows | Columns: record_id, sku, warehouse, on_hand, reorder_point, unit_cost
+hr_attendance.csv | 80 rows | Columns: employee_id, department, month, hours_worked, scheduled_hours, absence_hours
+budget.csv | 48 rows | Columns: record_id, month, department, budget_amount, actual_amount
+
+sales.product_id joins products.product_id; sales has one row per sample order.
+trips has one row per trip. Occupancy = SUM(booked_seats) / SUM(capacity).
+support resolution_minutes is missing for open cases. Do not assume zero.
+inventory has one sample SKU record per warehouse entry; flag on_hand < reorder_point.
+hr_attendance: synthetic attendance only. No personal employee identities.
+budget: monthly department line items; aggregate matching months and departments before comparing.
+SQLite file contains identical seven tables. Open it with SQLite or Python sqlite3. No server required.
+All trip route labels in this version are fictional demo routes, not real operator or company routes.

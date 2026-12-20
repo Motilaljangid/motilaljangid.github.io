@@ -1,0 +1,9 @@
+EXCEL SALES MIS STARTER — Motilal Jangid
+Open sample_sales.csv in Excel and save as XLSX.
+Select data and press Ctrl+T to create a table.
+Add a Revenue column: =[@Quantity]*[@UnitPrice]
+Add a Month column: =TEXT([@OrderDate],"yyyy-mm")
+Insert a PivotTable: Rows = Region; Values = Sum of Revenue and Sum of Quantity.
+Add a Month slicer and a clustered bar chart.
+Control check: 8 distinct sample orders; sum of Revenue = 4,385.
+Data is synthetic and safe to practice with.

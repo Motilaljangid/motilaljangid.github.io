@@ -1,0 +1,13 @@
+POWER BI SALES STARTER — Motilal Jangid
+Use sample_sales.csv (synthetic). Import CSV in Power BI Desktop and name the table Sales.
+Set Quantity as whole number, UnitPrice as decimal, OrderDate as date.
+Create these measures separately:
+
+Total Revenue = SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])
+Total Quantity = SUM(Sales[Quantity])
+Order Count = DISTINCTCOUNT(Sales[OrderID])
+Average Order Value = DIVIDE([Total Revenue], [Order Count])
+
+Report layout: KPI cards for four measures; bar chart by Region and Total Revenue; table by Product; OrderDate slicer.
+Validate total revenue = 4,385 and order count = 8 for the unfiltered sample.
+Save your own PBIX file. This download is a build guide, not a PBIX file.

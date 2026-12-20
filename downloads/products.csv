@@ -1,0 +1,9 @@
+product_id,product_name,category,catalog_price
+1,Notebook,Stationery,120
+2,Pen,Stationery,15
+3,Folder,Office,80
+4,Mouse,Electronics,550
+5,Keyboard,Electronics,850
+6,USB Cable,Electronics,150
+7,Desk Lamp,Office,680
+8,Water Bottle,Lifestyle,320
