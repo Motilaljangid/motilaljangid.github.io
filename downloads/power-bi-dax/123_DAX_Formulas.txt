@@ -1,0 +1,619 @@
+POWER BI DAX MASTER HANDBOOK | MOTILAL JANGID
+123 DAX examples. Use one at a time in Power BI Desktop.
+Read Model_Setup.txt first. DAX engine execution not performed.
+
+001 | Beginner | Sales fundamentals | Measure
+Gross Sales = SUMX(Sales, Sales[Quantity] * Sales[UnitPrice])
+Format: Currency
+Original line value before discount and returns. Compare against raw invoice amounts.
+
+002 | Beginner | Sales fundamentals | Measure
+Discount Amount = SUMX(Sales, Sales[Quantity] * Sales[UnitPrice] * Sales[DiscountPct])
+Format: Currency
+Discount applied to the full original quantity; discounts are decimal fractions.
+
+003 | Beginner | Sales fundamentals | Measure
+Billed Sales = [Gross Sales] - [Discount Amount]
+Format: Currency
+Value after discounts but before returned quantities are removed.
+
+004 | Beginner | Sales fundamentals | Measure
+Refund Amount = SUMX(Sales, Sales[ReturnedQty] * Sales[UnitPrice] * (1 - Sales[DiscountPct]))
+Format: Currency
+Refunded quantity at the original discounted selling price.
+
+005 | Beginner | Sales fundamentals | Measure
+Net Sales = [Billed Sales] - [Refund Amount]
+Format: Currency
+Retained revenue after discounts and returns; no taxes in this model.
+
+006 | Beginner | Sales fundamentals | Measure
+Gross Units = SUM(Sales[Quantity])
+Format: Whole number
+Original quantity sold, before returns.
+
+007 | Beginner | Sales fundamentals | Measure
+Returned Units = SUM(Sales[ReturnedQty])
+Format: Whole number
+Count of units returned; includes partial returns.
+
+008 | Beginner | Sales fundamentals | Measure
+Net Units = [Gross Units] - [Returned Units]
+Format: Whole number
+Units retained by customers.
+
+009 | Beginner | Sales fundamentals | Measure
+Net Cost = SUMX(Sales, (Sales[Quantity] - Sales[ReturnedQty]) * Sales[UnitCost])
+Format: Currency
+Cost of retained units; returned units reverse their original cost in this simplified model.
+
+010 | Beginner | Sales fundamentals | Measure
+Gross Profit = [Net Sales] - [Net Cost]
+Format: Currency
+Revenue remaining after product cost, before other operating costs.
+
+011 | Beginner | Sales fundamentals | Measure
+Gross Margin % = DIVIDE([Gross Profit], [Net Sales])
+Format: Percentage
+Gross profit per rupee of retained revenue; BLANK on zero sales.
+
+012 | Beginner | Sales fundamentals | Measure
+Orders = DISTINCTCOUNT(Sales[OrderID])
+Format: Whole number
+Count orders rather than line items, including fully returned orders.
+
+013 | Beginner | Sales fundamentals | Measure
+Sales Lines = COUNTROWS(Sales)
+Format: Whole number
+Each row is a product order line.
+
+014 | Beginner | Sales fundamentals | Measure
+Active Customers = DISTINCTCOUNT(Sales[CustomerID])
+Format: Whole number
+Customers who placed orders in the selected context.
+
+015 | Beginner | Sales fundamentals | Measure
+Products Sold = DISTINCTCOUNT(Sales[ProductID])
+Format: Whole number
+Distinct products present in selected sales records.
+
+016 | Beginner | Sales fundamentals | Measure
+Average Order Value = DIVIDE([Net Sales], [Orders])
+Format: Currency
+Retained revenue per original order.
+
+017 | Beginner | Sales fundamentals | Measure
+Average Selling Price = DIVIDE([Net Sales], [Net Units])
+Format: Currency
+Weighted discounted price per retained unit, not the average of price column.
+
+018 | Beginner | Sales fundamentals | Measure
+Profit per Order = DIVIDE([Gross Profit], [Orders])
+Format: Currency
+Gross profit per original order.
+
+019 | Beginner | Sales fundamentals | Measure
+Units per Order = DIVIDE([Net Units], [Orders])
+Format: Decimal
+Retained units per order.
+
+020 | Beginner | Sales fundamentals | Measure
+Discount Rate % = DIVIDE([Discount Amount], [Gross Sales])
+Format: Percentage
+Value-weighted discount rate; use instead of averaging line percentages.
+
+021 | Beginner | Sales fundamentals | Measure
+Return Rate % = DIVIDE([Returned Units], [Gross Units])
+Format: Percentage
+Unit-weighted return rate.
+
+022 | Beginner | Sales fundamentals | Measure
+Minimum Unit Price = MIN(Sales[UnitPrice])
+Format: Currency
+Lowest original selling price in context.
+
+023 | Beginner | Sales fundamentals | Measure
+Maximum Unit Price = MAX(Sales[UnitPrice])
+Format: Currency
+Highest original selling price in context.
+
+024 | Beginner | Sales fundamentals | Measure
+Median Unit Price = MEDIAN(Sales[UnitPrice])
+Format: Currency
+Middle original price across order lines; not quantity weighted.
+
+025 | Beginner | Sales fundamentals | Measure
+First Order Date = MIN(Sales[OrderDate])
+Format: Date
+Earliest visible order date.
+
+026 | Beginner | Sales fundamentals | Measure
+Last Order Date = MAX(Sales[OrderDate])
+Format: Date
+Latest visible order date.
+
+027 | Beginner | Sales fundamentals | Measure
+Online Orders = CALCULATE([Orders], Sales[Channel] = "Online")
+Format: Whole number
+Count online orders, replacing any existing Channel filter.
+
+028 | Beginner | Sales fundamentals | Measure
+Orders with Returns = CALCULATE([Orders], Sales[ReturnedQty] > 0)
+Format: Whole number
+Orders containing at least one returned item.
+
+029 | Beginner | Sales fundamentals | Measure
+Return Order Rate % = DIVIDE([Orders with Returns], [Orders])
+Format: Percentage
+Share of orders with any returned quantity.
+
+030 | Beginner | Sales fundamentals | Measure
+Average Shipping Days = AVERAGEX(Sales, DATEDIFF(Sales[OrderDate], Sales[ShipDate], DAY))
+Format: Decimal
+Line-weighted elapsed shipping days. Orders may contribute multiple lines.
+
+031 | Beginner | Model calculated columns | Column:Sales
+Gross Line Value = Sales[Quantity] * Sales[UnitPrice]
+Format: Currency
+Stored original sales amount per line. Use New column in Sales.
+
+032 | Beginner | Model calculated columns | Column:Sales
+Net Line Value = (Sales[Quantity] - Sales[ReturnedQty]) * Sales[UnitPrice] * (1 - Sales[DiscountPct])
+Format: Currency
+Stored line revenue after discount and returned units.
+
+033 | Beginner | Model calculated columns | Column:Sales
+Shipping Days = DATEDIFF(Sales[OrderDate], Sales[ShipDate], DAY)
+Format: Whole number
+Days from order to shipment. Dates are date-only in the CSV.
+
+034 | Beginner | Model calculated columns | Column:Sales
+Return Flag = IF(Sales[ReturnedQty] > 0, "Returned", "No return")
+Format: Text
+Categorizes lines for a slicer; not whole-order status.
+
+035 | Beginner | Model calculated columns | Column:Sales
+Price Band = SWITCH(TRUE(), Sales[UnitPrice] < 1000, "Budget", Sales[UnitPrice] < 2500, "Mid-range", "Premium")
+Format: Text
+Group original price into three mutually exclusive bands.
+
+036 | Beginner | Model calculated columns | Column:Sales
+Product Category = RELATED(Products[Category])
+Format: Text
+Retrieves the category from the many-to-one Product relationship. Prefer dimension field in report visuals.
+
+037 | Beginner | Model calculated columns | Column:Calendar
+Year = YEAR('Calendar'[Date])
+Format: Whole number
+Calendar year for report slicing.
+
+038 | Beginner | Model calculated columns | Column:Calendar
+Month No = MONTH('Calendar'[Date])
+Format: Whole number
+Month number 1 to 12; use for month-name sort.
+
+039 | Beginner | Model calculated columns | Column:Calendar
+Month Name = FORMAT('Calendar'[Date], "MMM")
+Format: Text
+Month label; sort by Month No in Power BI.
+
+040 | Beginner | Model calculated columns | Column:Calendar
+Year Month = FORMAT('Calendar'[Date], "yyyy-MM")
+Format: Text
+Year-month label, sorts naturally across years.
+
+041 | Beginner | Model calculated columns | Column:Calendar
+Quarter = "Q" & QUARTER('Calendar'[Date])
+Format: Text
+Calendar quarter label; use with Year.
+
+042 | Beginner | Model calculated columns | Column:Calendar
+Year Month Sort = YEAR('Calendar'[Date]) * 100 + MONTH('Calendar'[Date])
+Format: Whole number
+Numeric month key for sort order.
+
+043 | Intermediate | Filter context and business KPIs | Measure
+Online Net Sales = CALCULATE([Net Sales], Sales[Channel] = "Online")
+Format: Currency
+Always selects online sales, even if another channel is currently selected.
+
+044 | Intermediate | Filter context and business KPIs | Measure
+Online Net Sales Keep Filter = CALCULATE([Net Sales], KEEPFILTERS(Sales[Channel] = "Online"))
+Format: Currency
+Intersects the online condition with the existing channel filter; compare with Online Net Sales.
+
+045 | Intermediate | Filter context and business KPIs | Measure
+All Channel Sales = CALCULATE([Net Sales], REMOVEFILTERS(Sales[Channel]))
+Format: Currency
+Removes only channel filter, retaining date and customer selection.
+
+046 | Intermediate | Filter context and business KPIs | Measure
+Channel Share % = DIVIDE([Net Sales], [All Channel Sales])
+Format: Percentage
+Selected channel revenue divided by all-channel revenue in the same context.
+
+047 | Intermediate | Filter context and business KPIs | Measure
+Electronics Sales = CALCULATE([Net Sales], Products[Category] = "Electronics")
+Format: Currency
+Sales of Electronics; replaces the category filter but retains other filters.
+
+048 | Intermediate | Filter context and business KPIs | Measure
+West Region Sales = CALCULATE([Net Sales], Customers[Region] = "West")
+Format: Currency
+Sales for customers in the West region.
+
+049 | Intermediate | Filter context and business KPIs | Measure
+Corporate Sales = CALCULATE([Net Sales], Customers[Segment] = "Corporate")
+Format: Currency
+Revenue from corporate segment.
+
+050 | Intermediate | Filter context and business KPIs | Measure
+Premium Price Sales = CALCULATE([Net Sales], Sales[UnitPrice] >= 2500)
+Format: Currency
+Revenue from lines with original unit price at or above 2500 INR.
+
+051 | Intermediate | Filter context and business KPIs | Measure
+Discounted Sales = CALCULATE([Net Sales], Sales[DiscountPct] > 0)
+Format: Currency
+Retained revenue from discounted lines.
+
+052 | Intermediate | Filter context and business KPIs | Measure
+Full Price Sales = CALCULATE([Net Sales], Sales[DiscountPct] = 0)
+Format: Currency
+Revenue from undiscounted lines.
+
+053 | Intermediate | Filter context and business KPIs | Measure
+All Product Sales = CALCULATE([Net Sales], REMOVEFILTERS(Products))
+Format: Currency
+Ignores all product dimension filters, while preserving other dimensions.
+
+054 | Intermediate | Filter context and business KPIs | Measure
+Product Share % = DIVIDE([Net Sales], [All Product Sales])
+Format: Percentage
+Share of all product sales in current date/customer context.
+
+055 | Intermediate | Filter context and business KPIs | Measure
+All Region Sales = CALCULATE([Net Sales], REMOVEFILTERS(Customers[Region]))
+Format: Currency
+Removes region column filter but retains segment or specific customer filters.
+
+056 | Intermediate | Filter context and business KPIs | Measure
+Region Share % = DIVIDE([Net Sales], [All Region Sales])
+Format: Percentage
+Region share within remaining filters.
+
+057 | Intermediate | Filter context and business KPIs | Measure
+Customer Sales Average = AVERAGEX(VALUES(Customers[CustomerID]), [Net Sales])
+Format: Currency
+Average sales for visible customers with nonblank revenue; zero revenue is included.
+
+058 | Intermediate | Filter context and business KPIs | Measure
+Repeat Customers = COUNTROWS(FILTER(VALUES(Customers[CustomerID]), [Orders] >= 2))
+Format: Whole number
+Counts customers with at least two orders in the current time/filter context.
+
+059 | Intermediate | Filter context and business KPIs | Measure
+Repeat Customer % = DIVIDE([Repeat Customers], [Active Customers])
+Format: Percentage
+Share of ordering customers who placed multiple orders in the current context.
+
+060 | Intermediate | Filter context and business KPIs | Measure
+Customers with Positive Sales = COUNTROWS(FILTER(VALUES(Customers[CustomerID]), [Net Sales] > 0))
+Format: Whole number
+Customers with positive retained revenue, rather than all ordering customers.
+
+061 | Intermediate | Filter context and business KPIs | Measure
+High Value Orders = COUNTROWS(FILTER(VALUES(Sales[OrderID]), [Net Sales] >= 10000))
+Format: Whole number
+Orders with at least INR 10,000 retained revenue in context; product filters can make this a partial-order amount.
+
+062 | Intermediate | Filter context and business KPIs | Measure
+Slow Shipping Lines = CALCULATE([Sales Lines], FILTER(Sales, DATEDIFF(Sales[OrderDate], Sales[ShipDate], DAY) > 5))
+Format: Whole number
+Order lines shipped more than five days after ordering.
+
+063 | Intermediate | Filter context and business KPIs | Measure
+Slow Shipping Line % = DIVIDE([Slow Shipping Lines], [Sales Lines])
+Format: Percentage
+Share of lines exceeding five shipping days; not an order-level metric.
+
+064 | Intermediate | Filter context and business KPIs | Measure
+Refund Value Rate % = DIVIDE([Refund Amount], [Billed Sales])
+Format: Percentage
+Refund amount relative to billed value before returns.
+
+065 | Intermediate | Filter context and business KPIs | Measure
+Profit Markup % = DIVIDE([Gross Profit], [Net Cost])
+Format: Percentage
+Profit relative to product cost, distinct from margin on sales.
+
+066 | Intermediate | Filter context and business KPIs | Measure
+Selected Channel Label = SELECTEDVALUE(Sales[Channel], "Multiple or no channel")
+Format: Text
+Dynamic card or report subtitle for one channel selection.
+
+067 | Intermediate | Filter context and business KPIs | Measure
+Selected Region Label = SELECTEDVALUE(Customers[Region], "All or multiple regions")
+Format: Text
+Dynamic card title reflecting region filter.
+
+068 | Intermediate | Time intelligence | Measure
+Sales MTD = TOTALMTD([Net Sales], 'Calendar'[Date])
+Format: Currency
+Month-to-date revenue through the last visible date.
+
+069 | Intermediate | Time intelligence | Measure
+Sales QTD = TOTALQTD([Net Sales], 'Calendar'[Date])
+Format: Currency
+Quarter-to-date revenue through the visible date.
+
+070 | Intermediate | Time intelligence | Measure
+Sales YTD = TOTALYTD([Net Sales], 'Calendar'[Date])
+Format: Currency
+Calendar year-to-date revenue.
+
+071 | Intermediate | Time intelligence | Measure
+Profit YTD = TOTALYTD([Gross Profit], 'Calendar'[Date])
+Format: Currency
+Accumulated gross profit for calendar year.
+
+072 | Intermediate | Time intelligence | Measure
+Orders YTD = TOTALYTD([Orders], 'Calendar'[Date])
+Format: Whole number
+Distinct orders in the year-to-date period, not a sum of distinct counts.
+
+073 | Intermediate | Time intelligence | Measure
+Sales Previous Month = CALCULATE([Net Sales], PREVIOUSMONTH('Calendar'[Date]))
+Format: Currency
+Entire calendar month before the first date in current context. Use month-grain visuals.
+
+074 | Intermediate | Time intelligence | Measure
+Sales Previous Quarter = CALCULATE([Net Sales], PREVIOUSQUARTER('Calendar'[Date]))
+Format: Currency
+Previous full quarter relative to current context; use quarter-grain visuals.
+
+075 | Intermediate | Time intelligence | Measure
+Sales Same Period LY = CALCULATE([Net Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
+Format: Currency
+Corresponding dates in previous year; 2024 has no earlier sample orders.
+
+076 | Intermediate | Time intelligence | Measure
+Sales MoM Change = IF(NOT ISBLANK([Sales Previous Month]), [Net Sales] - [Sales Previous Month])
+Format: Currency
+Absolute monthly difference; use complete month selection.
+
+077 | Intermediate | Time intelligence | Measure
+Sales MoM % = DIVIDE([Sales MoM Change], [Sales Previous Month])
+Format: Percentage
+Monthly growth ratio; BLANK if previous period is zero or missing.
+
+078 | Intermediate | Time intelligence | Measure
+Sales YoY Change = IF(NOT ISBLANK([Sales Same Period LY]), [Net Sales] - [Sales Same Period LY])
+Format: Currency
+Absolute year-over-year change only when comparable prior data exists.
+
+079 | Intermediate | Time intelligence | Measure
+Sales YoY % = DIVIDE([Sales YoY Change], [Sales Same Period LY])
+Format: Percentage
+Year-over-year growth; use comparable date periods.
+
+080 | Intermediate | Time intelligence | Measure
+Sales Shifted Month = CALCULATE([Net Sales], DATEADD('Calendar'[Date], -1, MONTH))
+Format: Currency
+Shifts currently selected dates by one month, unlike previous full month. Use contiguous date selections.
+
+081 | Intermediate | Time intelligence | Measure
+Rolling 90 Day Sales = CALCULATE([Net Sales], DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -90, DAY))
+Format: Currency
+Trailing 90-day revenue through last visible date, bounded by calendar coverage.
+
+082 | Intermediate | Time intelligence | Measure
+Rolling 12 Month Sales = CALCULATE([Net Sales], DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -12, MONTH))
+Format: Currency
+Trailing twelve months, ending at current visible date; may be partial near start of data.
+
+083 | Intermediate | Time intelligence | Measure
+Ship Date Sales = CALCULATE([Net Sales], USERELATIONSHIP('Calendar'[Date], Sales[ShipDate]))
+Format: Currency
+Uses the inactive shipment-date relationship instead of order date for this calculation.
+
+084 | Advanced | Ranking, segmentation and running totals | Measure
+Product Rank = IF(ISINSCOPE(Products[ProductName]), RANKX(ALLSELECTED(Products[ProductName]), [Net Sales], , DESC, DENSE))
+Format: Whole number
+Dense rank among visible product names; hides grand-total rank. Parent category filters still apply.
+
+085 | Advanced | Ranking, segmentation and running totals | Measure
+Customer Rank = IF(ISINSCOPE(Customers[CustomerName]), RANKX(ALLSELECTED(Customers[CustomerName]), [Net Sales], , DESC, DENSE))
+Format: Whole number
+Dense customer rank in the current slicer context.
+
+086 | Advanced | Ranking, segmentation and running totals | Measure
+Top 5 Product Sales = SUMX(TOPN(5, VALUES(Products[ProductID]), [Net Sales], DESC, Products[ProductID], ASC), [Net Sales])
+Format: Currency
+Top five products in current selection; unique ID breaks ties deterministically.
+
+087 | Advanced | Ranking, segmentation and running totals | Measure
+Top 5 Product Share % = DIVIDE([Top 5 Product Sales], [Net Sales])
+Format: Percentage
+Concentration of top five products in the same population; best on category or total card.
+
+088 | Advanced | Ranking, segmentation and running totals | Measure
+Top 10 Customer Sales = SUMX(TOPN(10, VALUES(Customers[CustomerID]), [Net Sales], DESC, Customers[CustomerID], ASC), [Net Sales])
+Format: Currency
+Revenue from ten highest-selling visible customers.
+
+089 | Advanced | Ranking, segmentation and running totals | Measure
+Top 10 Customer Share % = DIVIDE([Top 10 Customer Sales], [Net Sales])
+Format: Percentage
+Share of visible customer revenue from the top ten.
+
+090 | Advanced | Ranking, segmentation and running totals | Measure
+Customer Sales Median = MEDIANX(FILTER(VALUES(Customers[CustomerID]), NOT ISBLANK([Net Sales])), [Net Sales])
+Format: Currency
+Median of customer-level sales among customers with revenue observations.
+
+091 | Advanced | Ranking, segmentation and running totals | Measure
+Customer Sales P90 = PERCENTILEX.INC(FILTER(VALUES(Customers[CustomerID]), NOT ISBLANK([Net Sales])), [Net Sales], 0.9)
+Format: Currency
+90th percentile of customer-level revenue, not line prices.
+
+092 | Advanced | Ranking, segmentation and running totals | Measure
+Customer Sales Standard Deviation = IF([Active Customers] >= 2, STDEVX.P(FILTER(VALUES(Customers[CustomerID]), NOT ISBLANK([Net Sales])), [Net Sales]))
+Format: Currency
+Population dispersion of visible customer sales; requires two or more observations.
+
+093 | Advanced | Ranking, segmentation and running totals | Measure
+Product Sales Above Average = VAR AvgProduct = AVERAGEX(VALUES(Products[ProductID]), [Net Sales]) RETURN COUNTROWS(FILTER(VALUES(Products[ProductID]), [Net Sales] > AvgProduct))
+Format: Whole number
+Number of visible products exceeding average product revenue.
+
+094 | Advanced | Ranking, segmentation and running totals | Measure
+Running Sales All Dates = VAR Cutoff = MAX('Calendar'[Date]) RETURN CALCULATE([Net Sales], FILTER(ALL('Calendar'), 'Calendar'[Date] <= Cutoff))
+Format: Currency
+Lifetime cumulative sales through each selected date; retains non-date filters.
+
+095 | Advanced | Ranking, segmentation and running totals | Measure
+Running Sales Selected Dates = VAR Cutoff = MAX('Calendar'[Date]) RETURN CALCULATE([Net Sales], FILTER(ALLSELECTED('Calendar'), 'Calendar'[Date] <= Cutoff))
+Format: Currency
+Cumulative sales within date selection; use date-grain line chart.
+
+096 | Advanced | Ranking, segmentation and running totals | Measure
+Prior Day Sales = CALCULATE([Net Sales], DATEADD('Calendar'[Date], -1, DAY))
+Format: Currency
+Previous day at daily visual grain; requires contiguous date context.
+
+097 | Advanced | Ranking, segmentation and running totals | Measure
+Daily Sales Change = IF(NOT ISBLANK([Prior Day Sales]), [Net Sales] - [Prior Day Sales])
+Format: Currency
+Day-over-day difference, blank if prior day has no records.
+
+098 | Advanced | Ranking, segmentation and running totals | Measure
+Average Daily Sales = AVERAGEX(VALUES('Calendar'[Date]), COALESCE([Net Sales], 0))
+Format: Currency
+Average revenue across each visible calendar date, including zero-sales days.
+
+099 | Advanced | Ranking, segmentation and running totals | Measure
+Sales Active Days = COUNTROWS(FILTER(VALUES('Calendar'[Date]), [Orders] > 0))
+Format: Whole number
+Days with at least one order in context.
+
+100 | Advanced | Ranking, segmentation and running totals | Measure
+Average Active Day Sales = DIVIDE([Net Sales], [Sales Active Days])
+Format: Currency
+Sales per ordering day, excluding dates without orders.
+
+101 | Advanced | Ranking, segmentation and running totals | Measure
+Current Year Full Sales = VAR Y = MAX('Calendar'[Year]) RETURN CALCULATE([Net Sales], REMOVEFILTERS('Calendar'), 'Calendar'[Year] = Y)
+Format: Currency
+Full latest selected year; ignores month/day selections intentionally.
+
+102 | Advanced | Ranking, segmentation and running totals | Measure
+Previous Year Full Sales = VAR Y = MAX('Calendar'[Year]) - 1 RETURN CALCULATE([Net Sales], REMOVEFILTERS('Calendar'), 'Calendar'[Year] = Y)
+Format: Currency
+Full calendar year preceding latest selected year.
+
+103 | Advanced | Ranking, segmentation and running totals | Measure
+Full Year Growth % = DIVIDE([Current Year Full Sales] - [Previous Year Full Sales], [Previous Year Full Sales])
+Format: Percentage
+Full-year comparison rather than selected-month comparison.
+
+104 | Advanced | Dynamic reporting and scenarios | Table
+Metric Choice = DATATABLE("Metric", STRING, {{"Net Sales"}, {"Gross Profit"}, {"Orders"}, {"Net Units"}})
+Format: Table
+Create this disconnected table first. Add Metric as a single-select slicer.
+
+105 | Advanced | Dynamic reporting and scenarios | Table
+Scenario Discount = GENERATESERIES(0, 0.2, 0.01)
+Format: Table
+Disconnected scenario parameter; format Value as percentage. Do not relate it to Sales.
+
+106 | Advanced | Dynamic reporting and scenarios | Measure
+Selected Metric Value = SWITCH(SELECTEDVALUE('Metric Choice'[Metric], "Net Sales"), "Net Sales", [Net Sales], "Gross Profit", [Gross Profit], "Orders", [Orders], "Net Units", [Net Units], [Net Sales])
+Format: Decimal
+Uses Metric Choice slicer to switch a visual metric. Configure display format to suit selected measure.
+
+107 | Advanced | Dynamic reporting and scenarios | Measure
+Scenario Discount % = SELECTEDVALUE('Scenario Discount'[Value], 0)
+Format: Percentage
+Gets hypothetical extra discount; defaults to zero for multiple/no selection.
+
+108 | Advanced | Dynamic reporting and scenarios | Measure
+Scenario Net Sales = [Net Sales] * (1 - [Scenario Discount %])
+Format: Currency
+Simulates an additional discount on retained revenue, assuming fixed retained units and no behavioral change.
+
+109 | Advanced | Dynamic reporting and scenarios | Measure
+Scenario Gross Profit = [Scenario Net Sales] - [Net Cost]
+Format: Currency
+Profit under scenario assuming unchanged product cost.
+
+110 | Advanced | Dynamic reporting and scenarios | Measure
+Scenario Margin % = DIVIDE([Scenario Gross Profit], [Scenario Net Sales])
+Format: Percentage
+Scenario gross margin; blank if revenue becomes zero.
+
+111 | Advanced | Dynamic reporting and scenarios | Measure
+Scenario Profit Impact = [Scenario Gross Profit] - [Gross Profit]
+Format: Currency
+Difference between hypothetical and actual gross profit.
+
+112 | Advanced | Dynamic reporting and scenarios | Measure
+Selected Date Range = FORMAT(MIN('Calendar'[Date]), "dd MMM yyyy") & " to " & FORMAT(MAX('Calendar'[Date]), "dd MMM yyyy")
+Format: Text
+Text title for selected date bounds; does not imply all dates inside are selected.
+
+113 | Advanced | Dynamic reporting and scenarios | Measure
+KPI Margin Status = SWITCH(TRUE(), ISBLANK([Gross Margin %]), "No sales", [Gross Margin %] >= 0.35, "Above target", [Gross Margin %] >= 0.25, "Monitor", "Below target")
+Format: Text
+Illustrative thresholds for conditional formatting; adapt to actual business policies.
+
+114 | Advanced | Dynamic reporting and scenarios | Measure
+KPI Margin Color = SWITCH([KPI Margin Status], "Above target", "#168B62", "Monitor", "#C58A13", "Below target", "#CA4242", "#78869A")
+Format: Text
+Hex color for field-value conditional formatting in reports.
+
+115 | Advanced | Dynamic reporting and scenarios | Measure
+Sales Data Coverage % = DIVIDE([Sales Active Days], COUNTROWS(VALUES('Calendar'[Date])))
+Format: Percentage
+Share of selected calendar days with orders; not source-system completeness.
+
+116 | Advanced | Dynamic reporting and scenarios | Measure
+Reconciliation Difference = [Billed Sales] - [Refund Amount] - [Net Sales]
+Format: Currency
+Should be zero by construction; use to explain metric reconciliation.
+
+117 | Advanced | Dynamic reporting and scenarios | Measure
+Independent Line Reconciliation = [Net Sales] - SUM(Sales[Net Line Value])
+Format: Currency
+Compare iterator-derived net sales against stored column from beginner section; rounding may require tolerance.
+
+118 | Advanced | Dynamic reporting and scenarios | Measure
+Distinct Orders Crosscheck = [Orders] - COUNTROWS(VALUES(Sales[OrderID]))
+Format: Whole number
+Should be zero on this dataset, which has nonblank OrderID.
+
+119 | Advanced | Dynamic reporting and scenarios | Measure
+Report Row Grain = IF(ISINSCOPE(Products[ProductName]), "Product", IF(ISINSCOPE(Products[Category]), "Category", "Total or other grain"))
+Format: Text
+Shows hierarchy level when a category/product matrix is used.
+
+120 | Advanced | Dynamic reporting and scenarios | Measure
+Selected Product Count = COUNTROWS(ALLSELECTED(Products[ProductID]))
+Format: Whole number
+Counts products available under report selection; not necessarily products with orders.
+
+121 | Advanced | Dynamic reporting and scenarios | Measure
+Sales Variance vs Average Product = [Net Sales] - AVERAGEX(ALLSELECTED(Products[ProductName]), [Net Sales])
+Format: Currency
+Difference from average visible product revenue, use at ProductName grain.
+
+122 | Advanced | Dynamic reporting and scenarios | Table
+Customer Segment Summary = SUMMARIZECOLUMNS(Customers[Segment], "Net Revenue", [Net Sales], "Order Count", [Orders])
+Format: Table
+Materialized summary at model refresh; does not recalculate with report slicers. Inspect as learning example, not a replacement for measures.
+
+123 | Advanced | Dynamic reporting and scenarios | Table
+Product Category Summary = SUMMARIZECOLUMNS(Products[Category], "Revenue", [Net Sales], "Gross Profit Value", [Gross Profit])
+Format: Table
+Static model-refresh summary of category KPIs; leave disconnected.
+
