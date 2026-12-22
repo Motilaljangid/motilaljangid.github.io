@@ -1,0 +1,3 @@
+Pyodide 0.27.7 — unmodified browser runtime from the npm release.
+Project and source: https://github.com/pyodide/pyodide/tree/0.27.7
+Pyodide is distributed under MPL-2.0; Python and bundled third-party components retain their own licenses. Source and component notices are available in the project and its release materials.

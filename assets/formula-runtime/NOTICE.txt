@@ -1,0 +1,3 @@
+Fast Formula Parser 1.0.19 — unmodified MIT-licensed browser bundle.
+Source: https://github.com/LesterLyu/fast-formula-parser
+Dependency notices and source are available in the tagged release; see LICENSE.txt.
